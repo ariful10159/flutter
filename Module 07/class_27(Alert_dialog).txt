@@ -1,0 +1,239 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      theme: ThemeData(primarySwatch: Colors.green),
+      darkTheme: ThemeData(primarySwatch: Colors.brown),
+      debugShowCheckedModeBanner: false,
+      home: const HomeActivity(),
+    );
+  }
+}
+
+class HomeActivity extends StatelessWidget {
+  const HomeActivity({super.key});
+
+  // ✅ Snackbar function
+  void MySnackBar(message, context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  // ✅ Alert Dialog function
+  void MyAlertDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext ctx) {
+        return AlertDialog(
+          title: const Text("Alert!"),
+          content: const Text("Do you want to delete?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+                MySnackBar("Item Deleted", ctx);
+              },
+              child: const Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Inventory Management"),
+        titleSpacing: 0,
+        toolbarHeight: 60,
+        elevation: 24,
+        backgroundColor: Colors.green,
+        actions: [
+          IconButton(
+            onPressed: () {
+              MySnackBar("Comment", context);
+            },
+            icon: const Icon(Icons.access_alarm),
+          ),
+          IconButton(
+            onPressed: () {
+              MySnackBar("Search", context);
+            },
+            icon: const Icon(Icons.accessible),
+          ),
+          IconButton(
+            onPressed: () {
+              MySnackBar("Ariful", context);
+            },
+            icon: const Icon(Icons.ac_unit),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        elevation: 10,
+        backgroundColor: Colors.green,
+        onPressed: () {
+          MySnackBar("I am floating action button", context);
+        },
+        child: const Icon(Icons.add),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 2,
+        items: const [
+          BottomNavigationBarItem(
+              icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.message), label: "Contact"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.person), label: "Profile"),
+        ],
+        onTap: (int index) {
+          if (index == 0) {
+            MySnackBar("I am a home button", context);
+          }
+          if (index == 1) {
+            MySnackBar("I am a message button", context);
+          }
+          if (index == 2) {
+            MySnackBar("I am a profile button", context);
+          }
+        },
+      ),
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            DrawerHeader(
+              child: UserAccountsDrawerHeader(
+                decoration: const BoxDecoration(color: Colors.green),
+                accountName: const Text(
+                  "Ariful Islam Masum",
+                  style: TextStyle(color: Colors.black),
+                ),
+                accountEmail:
+                const Text("arifulislam97@gmail.com"),
+                currentAccountPicture: const CircleAvatar(
+                  radius: 80,
+                  backgroundImage: NetworkImage(
+                    "https://i.pinimg.com/736x/9d/84/09/9d8409f31712045b9741288acef0059e.jpg",
+                  ),
+                ),
+              ),
+            ),
+            ListTile(
+              title: const Text("Home"),
+              leading: const Icon(Icons.home),
+              onTap: () {
+                MySnackBar("Home Button", context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.message),
+              title: const Text("Contact"),
+              onTap: () {
+                MySnackBar("Contact button", context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text("Profile"),
+              onTap: () {
+                MySnackBar("Profile button", context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.email),
+              title: const Text("Email"),
+              onTap: () {
+                MySnackBar("Email button", context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.phone_android),
+              title: const Text("Phone"),
+              onTap: () {
+                MySnackBar("Phone button", context);
+              },
+            ),
+          ],
+        ),
+      ),
+      endDrawer: Drawer(
+        child: ListView(
+          children: [
+            DrawerHeader(
+              child: UserAccountsDrawerHeader(
+                decoration: const BoxDecoration(color: Colors.green),
+                accountName: const Text(
+                  "Ariful Islam Masum",
+                  style: TextStyle(color: Colors.black),
+                ),
+                accountEmail:
+                const Text("arifulislam97@gmail.com"),
+                currentAccountPicture: const CircleAvatar(
+                  radius: 80,
+                  backgroundImage: NetworkImage(
+                    "https://i.pinimg.com/736x/9d/84/09/9d8409f31712045b9741288acef0059e.jpg",
+                  ),
+                ),
+              ),
+            ),
+            ListTile(
+              title: const Text("Home"),
+              leading: const Icon(Icons.home),
+              onTap: () {
+                MySnackBar("Home Button", context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.message),
+              title: const Text("Contact"),
+              onTap: () {
+                MySnackBar("Contact button", context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text("Profile"),
+              onTap: () {
+                MySnackBar("Profile button", context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.email),
+              title: const Text("Email"),
+              onTap: () {
+                MySnackBar("Email button", context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.phone_android),
+              title: const Text("Phone"),
+              onTap: () {
+                MySnackBar("Phone button", context);
+              },
+            ),
+          ],
+        ),
+      ),
+      body: Center(
+        child: ElevatedButton(child: Text("click me"),
+          onPressed: (){MyAlertDialog(context);},),
+      ),
+    );
+  }
+}
